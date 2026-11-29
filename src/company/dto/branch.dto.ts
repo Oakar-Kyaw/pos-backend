@@ -1,5 +1,5 @@
 import { Expose } from 'class-transformer';
-import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 class BranchDto {
   @Expose()
@@ -11,6 +11,11 @@ class BranchDto {
   @IsNotEmpty()
   @IsEmail()
   readonly email: string;
+
+  @Expose()
+  @IsOptional()
+  @IsString()
+  readonly phone?: string;
 
   @Expose()
   @IsNotEmpty()

@@ -34,6 +34,7 @@ import { SocketGatewaysModule } from './socket-gateways/socket-gateways.module';
 import { NotificationModule } from './notification/notification.module';
 import { SubscriptionGuard } from './subscription/subscription-guard';
 import { BrandModule } from './brand/brand.module';
+import { BranchesModule } from './branches/branches.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -81,6 +82,7 @@ import { BrandModule } from './brand/brand.module';
     SocketGatewaysModule,
     NotificationModule,
     BrandModule,
+    BranchesModule,
   ],
   controllers: [AppController],
   providers: [AppService, SubscriptionGuard],

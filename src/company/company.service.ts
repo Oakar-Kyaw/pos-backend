@@ -41,6 +41,7 @@ export class CompanyService {
         (branch ?? []).map(async (b) => ({
           name: b.name,
           email: b.email,
+          phone: b.phone,
           hashed: await hashedPassword(b.password),
         })),
       ),
@@ -66,6 +67,7 @@ export class CompanyService {
               data: {
                 name: branchUser.name,
                 email: branchUser.email,
+                phone: branchUser.phone,
                 companyId: company.id,
               },
             });
