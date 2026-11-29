@@ -55,28 +55,31 @@ export class CompanyService {
             phone,
             ...rest,
             subscriptionEndDate: new Date(
-              Date.now() + 30 * 24 * 60 * 60 * 1000, // 30 days
+              Date.now() + 14 * 24 * 60 * 60 * 1000, // 14 days
             ),
           },
         });
 
         if (branchUsers.length > 0) {
-          await tx.branch.createMany({
-            data: branchUsers.map((b) => ({
-              name: b.name,
-              email: b.email,
-              companyId: company.id,
-            })),
-          });
+          for (const branchUser of branchUsers) {
+            const createdBranch = await tx.branch.create({
+              data: {
+                name: branchUser.name,
+                email: branchUser.email,
+                companyId: company.id,
+              },
+            });
 
-          await tx.user.createMany({
-            data: branchUsers.map((b) => ({
-              email: b.email,
-              companyId: company.id,
-              password: b.hashed,
-              role: Role.ADMIN, // ← သင့် schema ရဲ့ branch role နဲ့ ညှိပါ
-            })),
-          });
+            await tx.user.create({
+              data: {
+                email: branchUser.email,
+                companyId: company.id,
+                branchId: createdBranch.id,
+                password: branchUser.hashed,
+                role: Role.ADMIN,
+              },
+            });
+          }
         }
 
         const user = await tx.user.create({

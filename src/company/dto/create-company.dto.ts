@@ -1,4 +1,4 @@
-import { Expose, Transform } from 'class-transformer';
+import { Expose, Transform, Type } from 'class-transformer';
 import {
   IsArray,
   IsBoolean,
@@ -7,6 +7,7 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
+  ValidateNested,
 } from 'class-validator';
 import { CompanyType } from '@prisma/client'; // Prisma-generated enum
 import { BranchDto } from './branch.dto';
@@ -39,6 +40,8 @@ export class CreateCompanyDto {
   @Expose()
   @IsOptional()
   @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => BranchDto)
   readonly branch?: BranchDto[];
 
   @Expose()

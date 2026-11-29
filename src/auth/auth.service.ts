@@ -80,6 +80,7 @@ export class AuthService {
       phone: user.phone,
       role: user.role,
       companyId: user.companyId ?? null,
+      branchId: user.branchId ?? null,
     };
 
     console.log('🎫 Generating tokens for user:', user.id);
@@ -178,7 +179,7 @@ export class AuthService {
         phone: data.phone,
         role: data.role,
         companyId: data.companyId ?? null,
-        brandId: data.branchId,
+        branchId: data.branchId ?? null,
       },
       { expiresIn: '1m' },
     );
