@@ -179,7 +179,6 @@ model Branch {
   email     String  @unique
   phone     String?
   name      String
-  phone     String?
   address   String?
   latitude  String?
   longitude String?
